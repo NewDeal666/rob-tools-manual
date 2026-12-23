@@ -18,6 +18,8 @@
         <link rel="prev" href="../tools/">
       
       
+        <link rel="next" href="../workshop-07/">
+      
       
         
       
@@ -534,6 +536,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#install-the-blender-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the Blender suite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#opening-it" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -640,6 +653,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshop-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop 07
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -665,6 +705,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install-the-blender-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the Blender suite
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#opening-it" class="md-nav__link">
@@ -783,11 +834,23 @@
 
 
 <h1 id="preferences">Preferences<a class="headerlink" href="#preferences" title="Permanent link">&para;</a></h1>
-<p>Every R.O.B add-on has a page in Blender's preferences. Most of it can be left
-alone, but a few features do nothing until you fill something in there, and
-the bottom of every page tells you which parts of the suite you don't have.</p>
+<h2 id="install-the-blender-suite">Install the Blender suite<a class="headerlink" href="#install-the-blender-suite" title="Permanent link">&para;</a></h2>
+<p>Choose the <strong>Windows x64</strong> or <strong>Linux x64</strong> download for the computer
+you use with Blender. Baker and High/Low Manager include tools built for
+that operating system. Use Blender <strong>5.1 or 5.2</strong> for the full suite.</p>
+<ol>
+<li>Extract the outer suite ZIP once. Open the <strong>Add-ons</strong> folder and leave the five ZIPs inside it compressed.</li>
+<li>In Blender, open <strong>Edit &gt; Preferences &gt; Add-ons</strong>. Open the menu in the upper right and choose <strong>Install from Disk</strong>.</li>
+<li>Select one add-on ZIP, install it and tick its checkbox. Repeat for the remaining four ZIPs.</li>
+<li>Move the pointer over the 3D Viewport and press <strong>N</strong>. Open <strong>R.O.B Tools</strong> and use the switcher to choose a tool.</li>
+</ol>
+<p>If Blender rejects the ZIP, check that you picked an individual add-on
+from <strong>Add-ons</strong>. The outer archive also contains <strong>Manuals</strong>, with a PDF
+for each add-on. Sample projects such as Workshop 07 open separately.</p>
+<p>Before upgrading, back up your preferences and custom material libraries.
+Keep one copy of each add-on enabled. Restart Blender after updating.</p>
 <h2 id="opening-it">Opening it<a class="headerlink" href="#opening-it" title="Permanent link">&para;</a></h2>
-<p><strong>Edit &gt; Preferences &gt; Add-ons</strong>, type <strong>R.O.B</strong> in the search box, then click
+<p>Open <strong>Edit &gt; Preferences &gt; Add-ons</strong>, type <strong>R.O.B</strong> in the search box, then click
 the arrow beside an add-on's name to open its page. Each of the five Blender
 add-ons has its own page. Change something and Blender saves it with your
 preferences (or press <strong>Save Preferences</strong> if auto-save is off).</p>
@@ -815,9 +878,9 @@ the open file. The page says so under each one.</p>
 </tr>
 </tbody>
 </table>
-<p>"Not found" on an add-on you own means it's switched off: find it in the same
-Add-ons list and tick it. On one you don't own, the suite zip has it, and the
-add-ons pick each other up as soon as they're installed:</p>
+<p>If a tool shows <strong>not found</strong>, search for it in the Add-ons list and
+tick its checkbox. If it is missing from the list, install its ZIP.
+The add-ons work together once enabled.</p>
 <ul>
 <li><strong>With High/Low Manager</strong>, the Baker's <strong>Group By</strong> starts on <strong>R.O.B HLM
   Assets</strong> in new scenes, so its bake groups come straight from your assets.</li>
@@ -967,6 +1030,10 @@ one page changes them on all:</p>
 <li><strong>Library File</strong>: where the ID library is stored. Point it at a shared
   network path to use one library across machines. Empty uses
   <code>~/.rob_material_ids/material_ids.json</code>.</li>
+<li><strong>Trim Library File</strong>: where the Trims &amp; Atlases sheets are stored, as a
+  file or a folder (<code>trim_layouts.json</code> inside). Separate from the ID
+  library, so sheets can be shared without sharing IDs. Blank keeps them next
+  to the ID library. Several people can share one; saves merge.</li>
 <li><strong>Material Prefix</strong> (<code>MatID_</code>): put in front of every material it makes.</li>
 <li><strong>Emission Strength</strong> (0): 0 keeps the materials shaded, so bevels show in
   Cycles. Raise it toward 1 for a flat, unlit readout.</li>

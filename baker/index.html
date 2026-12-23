@@ -844,6 +844,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshop-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop 07
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1191,9 +1218,10 @@
 set. It reads High/Low Manager's assets directly, traces on a bundled native
 tracer instead of Cycles where it can, and gives you cages, skew painting and
 edge protection to fix the things that go wrong at hard edges.</p>
+<p>Baker supports <strong>UDIM baking</strong>. Bake all tiles together or select individual
+tiles to update. The <a href="#setup">Dice example</a> shows six tiles and their normal maps.</p>
 <p>Sidebar (<strong>N</strong>) → <strong>R.O.B Tools</strong> tab → <strong>Bake</strong>.</p>
 <p>Runs on <strong>Windows and Linux</strong>, Blender 4.2 and newer. macOS is not supported yet.</p>
-<p><img alt="The panel, on the Setup tab with its section closed" src="../screenshots/baker/00-overview.png" /></p>
 <hr />
 <h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
 <p>Open a scene with a high poly and a low poly named <code>Crate_high</code> and
@@ -1251,16 +1279,13 @@ known issue, not a setting you need — Offline produces identical maps.</p>
 </div>
 <hr />
 <h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
-<p><img alt="Setup" src="../screenshots/baker/08-ui_groups.png" /></p>
-<p>Setup is split into named blocks, top to bottom: <strong>Output</strong>, <strong>Quality</strong>,
-<strong>Edge Protection</strong>, <strong>Cage</strong>, <strong>Paint</strong> and <strong>Groups</strong>. Each one folds. A
-closed block shows its current settings on the header (Output <code>PNG 8-bit</code>,
-Quality <code>16 spp AA 2</code>, Groups <code>3/3 on</code>), so you can still see what the bake
-will do with Setup folded. The arrow button on the Setup header folds every
-block at once, which leaves an outline you can scan in one glance. Press it
-again to open them all.</p>
-<p><strong>Group By</strong> sits above the blocks because it decides what the Groups list
-holds.</p>
+<p>Use the <strong>All</strong> row to set the shared resolution and format. Click a group
+to inspect its high and low meshes, texture set, resolution override, tiles
+and cage. In the Dice example, <strong>UDIM tiles 6/6</strong> means that all six faces
+will bake. Click a tile number to include or exclude just that tile.</p>
+<p><img alt="Bake Setup with Dice selected, tiles 1001 through 1006 enabled and a missing cage prompt" src="../screenshots/baker/00-overview.png" /></p>
+<p><img alt="Six normal map tiles with one through six recessed dots from left to right" src="../screenshots/baker/dice-tiles.webp" /></p>
+<p><em>The sample normal maps run from <code>Dice_normal.1001.png</code> to <code>Dice_normal.1006.png</code>. If one face is missing, check its tile in the group before baking again.</em></p>
 <h3 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h3>
 <p><strong>Output</strong> defaults to <code>//bakes/</code>. The field turns red when the path is not
 valid yet or the file is unsaved.</p>
@@ -1318,6 +1343,7 @@ transparent shader never gets the chance to let the ray continue. Measured
 against a flipped floater it changes a normal bake by 0.00000. The bake
 warns you before it starts. Switch <strong>Normals Backend</strong> to <em>Native</em>.</p>
 </div>
+<p><strong>See-Through Alpha</strong> lets rays pass through a high wherever its material's Alpha texture is under the <strong>Cutoff</strong> - hair cards, foliage, alpha decals - so they bake as their painted shapes, not solid planes. Only a textured Alpha counts; Native backend only.</p>
 <p><strong>Material sets</strong> and <strong>Merged</strong> (in Output) are the texture-set and speed
 options; see Grouping below.</p>
 <p><strong>Global Res</strong> sits in Groups, just above the list whose per-group Res column
@@ -1326,10 +1352,9 @@ falls back to it. It offers 1K–8K presets plus <em>Custom</em>, which has inde
 right (U in the UV editor) and height bottom to top (V). Non-square sizes bake
 on the native tracer like any other.</p>
 <h3 id="cage">Cage<a class="headerlink" href="#cage" title="Permanent link">&para;</a></h3>
-<p><img alt="Cage" src="../screenshots/baker/05-ui_groups--ui_cage.png" /></p>
-<p><strong>Generate Missing Cages</strong> creates a cage for every low without one, named
-<code>{low}_cage</code>. With <strong>Use Cages When Present</strong> on, baking projects through them
-automatically.</p>
+<p>For the selected group, use <strong>Make Cage</strong> beside the cage distance.
+When <strong>Next Steps</strong> reports missing cages, choose <strong>Generate Cages</strong> to
+create them for lows that still need one.</p>
 <p><strong>Cage Offset</strong> is the base uniform inflation. With <strong>Live</strong> on, dragging it
 rebuilds the active object's cage in realtime — note a rebuild discards sculpt
 edits, same as <strong>Reset</strong>.</p>
@@ -1412,6 +1437,7 @@ and keeps showing it until a save succeeds.</p>
 into one paint mesh so strokes span sub-groups. Pressing Done writes the
 shared canvas back into every low's own map. This needs the shared,
 non-overlapping UV layout that combine mode requires anyway.</p>
+<p><strong>Isolate Parts.</strong> Parts that overlap or sit close together get in each other's way in a whole-asset session: the brush lands on whichever face is in front. While painting, <strong>Isolate Parts…</strong> (under the Paint buttons) lists the asset's lows; tick the ones to paint and the others' faces hide on the paint mesh, so they neither take paint nor block it. The button then reads <strong>Isolated · N parts</strong>; press it again to change the pick, or the eye beside it to show every part. Only the temporary paint mesh changes - your lows, their maps and the bake are untouched, and Done hands the strokes back to every low as usual.</p>
 <h3 id="edge-protection">Edge Protection<a class="headerlink" href="#edge-protection" title="Permanent link">&para;</a></h3>
 <p><img alt="Edge Protection" src="../screenshots/baker/06-ui_groups--ui_edge.png" /></p>
 <p>Grazing rays at hard edges produce bright rings and speckle along UV island
@@ -1477,6 +1503,14 @@ material, so exporting the low gives correctly named Painter sets for free.
 See <a href="#texture-sets">Texture sets</a>.</p>
 <hr />
 <h2 id="texture-sets">Texture sets<a class="headerlink" href="#texture-sets" title="Permanent link">&para;</a></h2>
+<details class="example">
+<summary>Inspect R.O.B’s body and head sets</summary>
+<p>In <code>ROB.blend</code>, open <strong>Setup</strong> and choose <strong>R.O.B HLM Assets</strong>. Expand
+<strong>ROB Body</strong> and click <strong>ROB_Body Oven</strong>. Check its <strong>Set</strong> field and
+cage distance before switching to the head. The values in this example
+belong to the sample file.</p>
+<p><img alt="R.O.B Body texture set expanded with the oven group selected and the Head set underneath" src="../screenshots/baker/10-robot-setup.png" /></p>
+</details>
 <p>A texture set is one set of output maps. How an asset is divided into sets is
 decided by the <strong>materials on the lows</strong>, and <strong>Create Bake Materials</strong> is
 what puts them there — in the Baker's own Setup, or from the High/Low
@@ -1528,7 +1562,14 @@ decides <em>how many tiles</em> each of those maps is written across. Per Part w
 UDIM gives you tiled maps per part.</p>
 <hr />
 <h2 id="maps">Maps<a class="headerlink" href="#maps" title="Permanent link">&para;</a></h2>
-<p><img alt="Maps" src="../screenshots/baker/09-ui_maps.png" /></p>
+<p>Look at the grooves around R.O.B’s lens and the seam below the side logo.
+Both views use the same game mesh, camera and lighting. Only the connection
+to the normal map changes.</p>
+<p><img alt="R.O.B’s head with normal maps disconnected on the left and connected on the right" src="../screenshots/baker/rob-normals.webp" /></p>
+<p><em>Left — normal map off. Right — normal map on.</em></p>
+<p>To try a single pass, open <strong>Maps</strong>, click <strong>None</strong>, then tick <strong>Normal</strong>.
+The panel below shows the wider selection saved in the robot sample.</p>
+<p><img alt="R.O.B Baker Maps with geometry, material, lighting and utility options open for the robot" src="../screenshots/baker/09-ui_maps.png" /></p>
 <p><strong>All</strong> and <strong>None</strong> tick everything at once. A common pattern is <em>None</em>,
 Normal only for fast iteration, then <em>All</em> for the final pass. Each map bakes
 to <code>{base}_{maptype}.png</code>.</p>
@@ -1767,6 +1808,13 @@ driven by other nodes cannot be read and is left unbevelled - with one
 exception: R.O.B Material ID Setter's <strong>blended bevels</strong> (radius = width +
 <code>MatID_BevelDelta</code>), whose per-corner offsets ride with the scene, so the
 width eases across ID boundaries on the tracer exactly as it does in Cycles.</p>
+<p>A shader bevel only rounds its own object - except where Material ID Setter's
+<strong>Blend With Other Objects</strong> is on for its ID. Then it rounds into the other
+highs of its group it touches, the way joining them by hand would, and an
+object marked <strong>Keep Separate</strong> keeps its own bevels to itself. The tracer
+does it directly; Cycles, whose Bevel node cannot see other objects, bakes
+the blending highs as one joined copy for the passes that read the bevel.
+Your objects are never joined or changed.</p>
 <p>The same high bakes the same way onto any low, whatever its size or UV layout:</p>
 <ul>
 <li><strong>Search depth follows the cage.</strong> A ray looks up to 16 times its cage
@@ -1852,6 +1900,7 @@ then raise <strong>Distance Falloff</strong> above 0.</p>
 <p><strong>Emissive baked black.</strong> Blender's default material is white at zero
 strength, and the map is colour times strength. Give it a strength.</p>
 <p><strong>Ignore Backfaces did nothing.</strong> You are on Cycles. It is native-only.</p>
+<p><strong>Hair cards bake as card outlines, or dark.</strong> Turn on <strong>See-Through Alpha</strong> (Native only) - rays then pass through the cards wherever their Alpha texture is under the Cutoff.</p>
 <p><strong>Bent Normals are crawling.</strong> On Cycles they are six AO passes per map.
 Switch to the native tracer.</p>
 <p><strong>Groups are shadowing each other.</strong> Turn on <strong>Ignore Groups</strong> (Quality).</p>

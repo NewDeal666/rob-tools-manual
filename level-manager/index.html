@@ -497,6 +497,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#lods-collision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LODs &amp; Collision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shadow-casters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shadow Casters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#organise" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -525,10 +547,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#gap-check" class="md-nav__link">
+  <a href="#visual-gap-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Gap Check
+        Visual Gap Check
       
     </span>
   </a>
@@ -639,6 +661,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshop-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop 07
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -688,6 +737,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#lods-collision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LODs &amp; Collision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shadow-casters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shadow Casters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#organise" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -716,10 +787,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#gap-check" class="md-nav__link">
+  <a href="#visual-gap-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Gap Check
+        Visual Gap Check
       
     </span>
   </a>
@@ -778,37 +849,41 @@
 
 <h1 id="level-manager">Level Manager<a class="headerlink" href="#level-manager" title="Permanent link">&para;</a></h1>
 <p>Cuts an environment into named <strong>sections</strong>, keeps each one's meshes,
-collision and naming in order, and exports one Unity-ready FBX per section.</p>
+collision and naming in order, and exports sections as FBX for Unity and Unreal or GLB for Godot.</p>
 <p>Sidebar (<strong>N</strong>) → <strong>R.O.B Tools</strong> tab → <strong>Level</strong>.</p>
-<p><img alt="The panel" src="../screenshots/level-manager/00-overview.png" /></p>
+<p><img alt="Workshop 07 with the Spindle section active and Rotor selected as the target part" src="../screenshots/level-manager/00-overview.png" /></p>
+<p>To follow along on a finished level, <a href="../workshop-07/">download Workshop 07</a>.
+The screenshots here use a working copy with LODs, collision and shadow casters.
+Use the Godot download to inspect those features. The Blender download contains the base level.</p>
 <hr />
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
-<p>A level is too big to be one FBX and too connected to be one object per file.
-So it is cut into sections — <code>ClockTower</code>, <code>Courtyard</code>, <code>Gatehouse</code> — and each
-section becomes one FBX carrying its meshes and its collision together.</p>
+<p>Divide a level into sections such as <code>ClockTower</code>, <code>Courtyard</code> and <code>Gatehouse</code>.
+You can then export a single section with its meshes and collision in one FBX or GLB.</p>
 <p>Objects are <strong>tagged</strong> with a section rather than moved by hand. The tag is
 what everything else reads: the collection tree, the naming, the export, and
 the moved-object check. Rebuild can therefore be run at any time and will put
 everything back where it belongs.</p>
-<p>The <strong>Section</strong> field at the top is the active section — the one <strong>Assign</strong>
+<p>The <strong>Section</strong> field at the top is the active section — the one <strong>Assign to Section</strong>
 adds to.</p>
 <hr />
 <h2 id="assign-edit">Assign / Edit<a class="headerlink" href="#assign-edit" title="Permanent link">&para;</a></h2>
-<p><img alt="Assign / Edit" src="../screenshots/level-manager/01-show_assign.png" /></p>
-<p>Closed, the header carries the three things used constantly: <strong>Assign</strong>, the
-part name field, and <strong>Set</strong>. The rest is setup, used while a section is being
-built and not once it is running.</p>
-<p><strong>Assign Selected to Section</strong> tags the selection with the active section and
-captures each object's transform — that snapshot is what the move check later
-compares against.</p>
-<p><strong>Remove Selected from Section</strong> frees just those objects: the tag is cleared
-and they drop out of the section's collection. The meshes stay.</p>
-<p><strong>Part Name</strong> + <strong>Set</strong> renames the trailing part of the selected objects —
-<code>Wall</code> → <code>Window</code> — without touching the type prefix.</p>
-<p>Anything tagged to a <em>different</em> section is moved into the one in the
-<strong>Section</strong> box first, so duplicating a mesh out of one section and naming it
-a part of another lands where the box says. Leave the Section box empty to
-rename in place, which is what a plain part rename inside one section wants.</p>
+<p>The first time you open <strong>Level</strong>, select your meshes in Object Mode, click <strong>New Section</strong>, enter a name and click <strong>OK</strong>. You can also name the first part in that dialog. The guide disappears once a section exists. If an assignment button is grey, check the selection hint below it.</p>
+<details class="example">
+<summary>Check the assignment target in Workshop 07</summary>
+<p><img alt="Assign and Edit expanded with one mesh selected and the destination Spindle / Rotor" src="../screenshots/level-manager/01-show_assign.png" /></p>
+</details>
+<p>Click a part name to load <strong>Section</strong> and <strong>Part</strong> without changing your selection. Check the destination below the buttons before clicking <strong>Assign to Part</strong>. On narrow panels, the right arrow on a row means <strong>Assign</strong>.</p>
+<p><strong>New Section</strong> creates a section from the selection. Enter a section name and
+optionally name the first part. Leaving Part blank keeps the individual names.
+<strong>New Part</strong> works in the active section or from any section's row menu.</p>
+<p><strong>Assign to Section</strong> keeps the individual part names and captures each
+object's original transform for the move check. <strong>Remove Selected from Section</strong>
+clears the tag and keeps the meshes in the scene.</p>
+<p><strong>Rename in Place</strong> uses <strong>Part</strong> and keeps each selected object in its
+current section. Unassigned objects stay unassigned. To move a duplicate,
+click the destination part name to load both fields and choose <strong>Assign to Part</strong>,
+or use <strong>Assign</strong> directly on that row. Cross-section moves preview the destination
+and affected object count, including whole LOD groups. Materials stay separate.</p>
 <p>An <strong>anchor</strong> rides in <strong>every</strong> section's FBX, at its true world position.
 Every section then has the same cube at the same spot, so in Unity you can
 vertex-snap (<strong>V</strong>) one section's <code>ANCHOR</code> onto another's to line the
@@ -818,7 +893,7 @@ sections back up after moving or re-importing one — then untick the
 <li><strong>Add Anchor</strong> drops a 1 m cube named <code>ANCHOR</code> at the 3D cursor.</li>
 <li><strong>Mark Anchor</strong> makes the selected mesh the anchor — your Unity reference
   cube, say. A mesh, not an empty: snapping needs vertices.</li>
-<li><strong>Clear</strong> un-marks it.</li>
+<li><strong>Clear Anchor</strong> removes its anchor status. Assign and Mark Collision protect anchors until cleared.</li>
 </ul>
 <p>Anchors live in <code>_References</code> and stay out of the sections and the move
 check. Hide one in Blender if it is in the way — hidden or not, it is
@@ -829,6 +904,28 @@ exported.</p>
 export entirely. Objects marked that way stay out; <strong>Clear</strong> un-marks
 them too.</p>
 </div>
+<h2 id="lods-collision">LODs &amp; Collision<a class="headerlink" href="#lods-collision" title="Permanent link">&para;</a></h2>
+<p><strong>Level &gt; LOD Tools</strong> keeps <strong>Add LOD</strong> and <strong>Make LOD Group</strong> visible even with the fold closed.</p>
+<p>Open <strong>Proxies</strong> and choose <strong>Collision</strong> or <strong>Shadow Casters</strong>. Create at the top and inspect the result under <strong>Manage</strong>. Select a mesh before opening Proxies to bring its section to the top. <strong>Find</strong> or <strong>Num .</strong> over the panel follows a new selection without changing the Level assignment target.</p>
+<ul>
+<li><strong>Make Collision</strong> creates a separate mesh from the selected originals. Check the source and section before choosing a box, hull or copy.</li>
+<li><strong>Mark existing meshes</strong> converts the selected meshes themselves. Check <strong>Mark in</strong> before choosing <strong>Mark Concave</strong> or <strong>Mark Convex</strong>. This field shares the Level section setting. To choose a specific part, use <strong>Mark</strong> beside its name. Enable <strong>Show empty parts</strong> to include parts without collision.</li>
+<li><strong>Selected only</strong> filters the list to selected proxies and their sources. For old colliders with no saved sources it matches the part. Clear the filter to browse other sections. Empty sections are hidden by default.</li>
+<li><strong>Solo</strong> isolates the group. <strong>Return</strong> restores the previous view. The Level tab also has collision and shadow visibility shortcuts.</li>
+<li>When Live Apply is off, use <strong>Rebuild Collections</strong> to file newly tagged collision pieces.</li>
+</ul>
+<p>In the Workshop 07 airlock, the Bulkhead has separate east and west posts.
+Use <strong>Solo</strong> to check each one. A single box across both posts would block the doorway.</p>
+<p><img alt="Collision management for the two marked posts of the Airlock bulkhead" src="../screenshots/level-manager/04-collision.png" /></p>
+<p><strong>Add LOD</strong> generates the next level. Select a mesh in a section to keep it as LOD0 and generate LOD1, or select an existing group or level to extend it. Each generated level shares LOD0's mesh and uses <strong>Seam-Aware Decimate</strong>. The usual triangle targets are half of LOD0 for LOD1, a quarter for LOD2 and so on. If the last level already meets or beats the next target, the new target is half the last level's triangle count. Actual counts depend on the mesh.</p>
+<p><strong>Make Collision</strong> saves the selected render meshes on the new collider. You can select just part of a wall or combine pieces from different parts. For a box, the first source sets its orientation. The active selected mesh goes first.</p>
+<p><strong>Rebuild</strong> under a collider uses the current geometry of its saved sources, even after a rename, a move to another section or a file reload. It replaces hand edits to the collider. The current selection has no effect.</p>
+<ul>
+<li>Expand the part, then <strong>Sources</strong> under the collider. Select additional meshes and click <strong>Add Selected Meshes</strong>, or use <strong>X</strong> to remove a source from the list. The scene meshes stay intact. Press <strong>Rebuild</strong> when the list is ready.</li>
+<li><strong>Check sources</strong> means a mesh is missing or no longer usable. Remove that entry and add a replacement if needed. A new object with the old name will never be picked automatically.</li>
+<li>Older generated colliders show <strong>Set sources</strong>. Select the intended meshes and click <strong>Add Selected Meshes</strong> to set the list. Hand-marked colliders have no generation method and keep their manual workflow.</li>
+<li><strong>Rebuild from Entire Part</strong> replaces both the saved list and the collider when you confirm. It takes all ordinary render meshes and one level per LOD group from that part. It prefers the single LOD recorded at creation, then the lowest numbered available level. Future rebuilds use the resulting saved list.</li>
+</ul>
 <p><strong>CM</strong> / <strong>CVM</strong> mark the selection as collision. Concave (<code>CM_</code>) and convex
 (<code>CVM_</code>) are named with their prefix, sorted into a <code>_Collision</code>
 sub-collection, and exported <strong>inside the same section FBX</strong> so they can be
@@ -839,32 +936,29 @@ wired up in Unity. <strong>Clear</strong> turns them back into normal render mes
 change <code>CM_</code> to <code>UCX_</code> the buttons say so.</p>
 </div>
 <p>Collision is listed <strong>under the part it is for</strong>. Fold a part open and its
-collision pieces are underneath; the <strong>Collision</strong> row at the bottom lists
+collision pieces are underneath; the <strong>No part</strong> row at the bottom lists
 only the pieces that are not for any one part. This is only where the panel
 lists them — every piece still lives in the section's one Collision
 collection and exports from there.</p>
-<p>On every part and Collision row, <strong>+</strong> files the selection in as a render
-mesh and the <strong>cube</strong> adds it as collision, opening <strong>CM – concave</strong> /
-<strong>CVM – convex</strong>:</p>
+<p>On <strong>Level</strong>, <strong>Assign</strong> adds the selection as render geometry. On <strong>Proxies</strong>, <strong>Mark</strong> lets you mark a collision shape as concave or convex.</p>
 <ul>
-<li>A <strong>part's</strong> cube marks the selection as collision <em>for that part</em>.</li>
-<li>The <strong>Collision</strong> row's cube marks it as loose collision in that section.</li>
+<li>A part's <strong>Mark</strong> menu assigns the selection as collision <em>for that part</em>.</li>
+<li>The <strong>No part</strong> row's <strong>Mark</strong> menu assigns it as loose collision in that section.</li>
 <li><strong>Make Collision</strong> goes to the <strong>section and part of the mesh it is made
   from</strong> — whatever the Section box says — so collision built from a piece
   lands in that piece's section, under its part. Only a mesh in no section
   uses the Section box. With a selection spanning sections, the active mesh
   decides and the report says so. It is <strong>named after that part</strong> too — the
-  Part Name box is ignored for a mesh in a section; only a mesh in no section
+  <strong>Part</strong> box is ignored for a mesh in a section; only a mesh in no section
   takes its name from the box (or its own name, with the box empty).
-  <strong>Rebuild</strong> uses the remembered part to find its source again.</li>
+  The part determines where the collider is filed. Its <strong>Sources</strong> list determines what gets rebuilt.</li>
 <li>Marking a render mesh that already belongs to a part (a duplicate of the
   piece it collides for) keeps it with that part.</li>
 <li>A piece named after a part (<code>CM_…_WarTower_1</code>) counts as that part's.</li>
 </ul>
-<p>To move a loose piece under a part, select it and use that part's cube.</p>
-<p>"Collision" is never a part name — Assign and Set refuse it and point you to
-the cube, because a part called Collision would sit in the collision list as
-a render mesh.</p>
+<p>To move a loose piece under a part, select it and use that part's <strong>Mark</strong> menu.</p>
+<p>Lights and Collision are reserved. Use the Lights row for lights and a part's
+<strong>Mark</strong> menu to mark collision.</p>
 <p>A collision piece with a live decimate shows a <strong>Planar | Collapse</strong> switch
 beside its dial:</p>
 <ul>
@@ -915,13 +1009,49 @@ Hidden meshes are counted but cannot be selected.</p>
 settings, or Unity replaces these with its own.</p>
 </div>
 <hr />
+<h2 id="shadow-casters">Shadow Casters<a class="headerlink" href="#shadow-casters" title="Permanent link">&para;</a></h2>
+<p>Use <strong>Proxies &gt; Shadow Casters</strong> for static scenery that needs a cheaper realtime shadow in Unity or Godot. A caster can cover just a few meshes in one section. The visible originals keep their materials and remain separate. The prefix defaults to <code>SC_</code>, for example <code>SC_EastPier_Wall</code>. <strong>Organise &gt; Shadow</strong> changes the prefix for new casters. A name alone never assigns a shadow role.</p>
+<p><strong>Unity setup.</strong> Before importing, use <strong>Export &gt; Export Settings &gt; Unity Scripts</strong> to update both scripts in <code>Assets/Editor</code> and keep <strong>Export &gt; Export Settings &gt; Props</strong> enabled. Reimport existing FBXs after updating the scripts. Without the updated importer the shadow mesh can show up as ordinary visible geometry.</p>
+<p><strong>Godot setup.</strong> Choose <strong>Godot</strong> on the Export tab. Use <strong>Export Settings &gt; Godot Plugin</strong> and pick the folder containing project.godot. Enable <strong>R.O.B Level Manager</strong> in <strong>Project Settings &gt; Plugins</strong> before importing. When upgrading from the LOD-only plugin, save the new plugin, restart the editor, then re-export and reimport the section GLBs and their matching LOD GLBs. Godot exports always include the required metadata. A missing or older plugin can leave proxies visible.</p>
+<ol>
+<li>Select just the render meshes you want to cover in Object Mode. Pick one level per LOD piece. Use separate casters for separate sections.</li>
+<li>For an automatic shape, choose <strong>Generate Shadow Caster</strong>. The new caster starts hidden. Use <strong>Preview</strong> on its card to inspect it. If any selected mesh has 12 triangles or fewer, the caster starts in <strong>Planar</strong> mode to preserve simple shapes. Otherwise <strong>Reduce</strong> starts at a quarter of the source triangle count. You can switch modes, adjust the merge angle or ratio and check the actual count.</li>
+<li>For a shape you modelled yourself, enable <strong>Use a custom mesh</strong>. Select the render meshes first and an unassigned, unparented mesh last. Choose <strong>Use Active Mesh</strong>. The custom mesh keeps its geometry. <strong>Release</strong> restores its original name when available and its render visibility.</li>
+<li><strong>Preview</strong> isolates the shape in Local View. Orbit around it to inspect thin walls, openings and the silhouette. Use <strong>Return</strong> to go back. Check the lit result in Unity as well.</li>
+<li>After editing or moving the original meshes, <strong>Rebuild</strong> the generated caster. It replaces edits to the generated geometry. To change the covered pieces or repair a missing source, select the full new set and choose <strong>Sources &gt; Replace with Selection</strong>. For custom shapes, adjust the geometry yourself.</li>
+<li>Toggle <strong>Export</strong> on the caster to include it or leave the original meshes casting. Use <strong>Details &gt; Refresh</strong> to compare the visible geometry and the estimated cost of a shadow pass. A simple shape may save draws without saving triangles.</li>
+</ol>
+<p>In Workshop 07, the <strong>Rotor</strong> card under <strong>Spindle</strong> lists five sources.
+Their 17,556 triangles become 4,388 in this caster. The visible meshes keep their original detail.</p>
+<p><img alt="Spindle shadow caster with five sources and Reduce set to keep 25 percent" src="../screenshots/level-manager/05-shadow-casters.png" /></p>
+<details class="example">
+<summary>Check the estimated cost in Details</summary>
+<p>Pick the target engine and LOD, then press <strong>Refresh</strong>. Use the estimates to compare settings. Measure frame time in the engine.</p>
+<p><img alt="Godot Details at LOD0 with section counts and estimates for the shadow pass" src="../screenshots/level-manager/06-details.png" /></p>
+</details>
+<p>Choose <strong>Export Shadow Casters</strong> under <strong>Export &gt; Export Settings</strong> for Unity or Godot. <strong>Proxies</strong> shows the resulting mesh count. The live count covers all enabled casters in the level. Export Ticked still writes only the sections you tick.</p>
+<ul>
+<li><strong>Combine per Section</strong> is the default, including when opening older files. It exports one opaque shadow mesh for each section with enabled casters, such as <code>SC_EastPier</code>.</li>
+<li><strong>Keep Separate</strong> exports each caster individually. Choose this for projects that rely on individual caster names or custom shadow materials.</li>
+<li><strong>Custom Groups</strong> combines matching <strong>Group</strong> names within a section. For example, enter <code>North Wall</code> on two casters to export <code>SC_EastPier_North_Wall</code>. Leave a group blank to keep that caster separate. Groups never span sections.</li>
+</ul>
+<p>Combined meshes use the evaluated shapes with their current modifiers and positions. They share one default opaque material in Unity. Combining does not seal openings, weld surfaces or reduce triangle counts further. The original casters remain editable in Blender. Combining can reduce rendering work on the CPU, but one large mesh can stay visible to more shadow cascades. Use smaller groups for distant towers or rooms, then profile in Unity.</p>
+<p>Unity imports the caster as <strong>Shadows Only</strong> and sets shadow casting to <strong>Off</strong> on its covered renderers. Other meshes keep their normal settings. The caster is in the section FBX. Matching LOD renderers in the separate LOD FBX also stop casting, so import and place both files together. The caster stays at section level and does not follow LOD culling. Use this for fixed scenery. Check distant views where an existing lower LOD may already be cheaper.</p>
+<p>In Godot, keep the base section GLB and its matching LOD GLBs together at the same transform. The editor plugin reads the node metadata <code>rlm_shadow_mode</code>. It sets <strong>Cast Shadow</strong> to <strong>Shadows Only</strong> for <code>ONLY</code> and <strong>Off</strong> for <code>OFF</code>, including all covered LODs. The proxy stays visible to the light and has GI disabled. Other meshes keep their normal settings. Verify the result with shadows enabled on a light. Toggle entire sections together to avoid stray shadows when individual props move or disappear.</p>
+<p>This workflow targets realtime shadows. Unity Level Sections skips shadow-only renderers when assigning lightmaps. Unreal exports omit the casters.</p>
 <h2 id="organise">Organise<a class="headerlink" href="#organise" title="Permanent link">&para;</a></h2>
-<p><img alt="Organise" src="../screenshots/level-manager/03-show_organise.png" /></p>
+<p><img alt="Organise with mesh and proxy prefixes and Live Apply enabled" src="../screenshots/level-manager/03-show_organise.png" /></p>
 <p>Prefixes are typed once per project; <strong>Rebuild</strong> and <strong>Center Origins</strong> are
 pressed all day — so those two are what the closed header shows.</p>
 <p><strong>Rebuild Collections &amp; Rename</strong> sorts every tagged object into
 <code>LevelManager → SEC_&lt;section&gt; → &lt;asset&gt;</code> and applies the naming convention.
 Run it whenever things have drifted.</p>
+<p>The part — and so the collection — comes from the object's name with its
+copy number taken off. <code>Wall.001</code>, <code>Wall (3)</code> and <code>Wall__3_</code> (Unity's
+<code>(3)</code> after an FBX round trip) are all <code>Wall</code>, and <code>Door.002_LOD0</code> is
+<code>Door_LOD0</code>. So adding more copies of a piece joins the collection it
+already has; only a new kind of piece gets a new one. A collection that
+Rebuild leaves empty — its pieces moved or renamed — is removed.</p>
 <table>
 <thead>
 <tr>
@@ -962,7 +1092,7 @@ origin does <strong>not</strong> trip it — only the geometry moving does.</p>
 bounding-box centre. The geometry does not move, so Unity placement is
 unchanged; it just gives each piece a sensible pivot to drag by.</p>
 <h3 id="lights">Lights<a class="headerlink" href="#lights" title="Permanent link">&para;</a></h3>
-<p>Lights are filed like meshes, on their own track. <strong>Assign</strong> takes a
+<p>Lights are filed like meshes, on their own track. <strong>Assign to Section</strong> takes a
 selected light the same way it takes a mesh: it goes to the section's own
 <code>SEC_&lt;section&gt;__Lights</code> collection and is named with the <strong>Light</strong> prefix —
 <code>LT_BakeUnit_OvenGlow</code>. Rebuild keeps them sorted and named from then on.</p>
@@ -982,7 +1112,7 @@ the scene in one press:</p>
 sends a light to <code>_Lighting</code> because it was out of Reach, the report names it,
 with the section it was nearest and how far off it was — a lamp hung in the
 middle of a room is metres from every surface. To put one in a section
-anyway, select it and press <strong>Assign Selected to Section</strong>.</p>
+anyway, select it and press <strong>Assign to Section</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -1008,8 +1138,10 @@ anyway, select it and press <strong>Assign Selected to Section</strong>.</p>
 <p>Assign a light by hand to overrule where Organise Lights would put it; a
 light with a section is never moved by it.</p>
 <hr />
-<h2 id="gap-check">Gap Check<a class="headerlink" href="#gap-check" title="Permanent link">&para;</a></h2>
-<p><strong>Gap Check</strong> puts a glowing sphere around the level with its faces turned
+<p><span id="gap-check"></span></p>
+<h2 id="visual-gap-check">Visual Gap Check<a class="headerlink" href="#visual-gap-check" title="Permanent link">&para;</a></h2>
+<p>For an automated scan, click <strong>Open Export Checks</strong>, tick the sections you want to inspect and press <strong>Check Ticked Before Export</strong>. Opening the tab alone does not start a check.</p>
+<p><strong>Visual Gap Check</strong> puts a glowing sphere around the level with its faces turned
 inward. From inside, every gap — a missing face, a seam that does not quite
 meet — shows as a patch of the swatch's colour. Recolouring the sky does not
 do this: the sky tints everything, the sphere only shows through holes.</p>
@@ -1031,9 +1163,10 @@ the level has grown.</p>
 <hr />
 <h2 id="sections">Sections<a class="headerlink" href="#sections" title="Permanent link">&para;</a></h2>
 <p>The list of what exists, with a count per section.</p>
-<p>Each row: an <strong>eye</strong>, the section <strong>name</strong> (press it to make it active — no
-retyping), <strong>Solo</strong> to hide every other section, <strong>select</strong>, <strong>export this
-one</strong>, and <strong>remove</strong>.</p>
+<p>Use the eye to change visibility or click the section name to make it active.
+The section menu includes <strong>New Part</strong>, <strong>Rename</strong>, <strong>Export</strong> and <strong>Remove</strong>.
+<strong>Solo</strong> isolates a section or a part within its section. <strong>Restore</strong> returns to the previous
+visibility, including parts you had already hidden.</p>
 <p><strong>Select</strong> picks that row's meshes in the viewport. Shift-click adds to the
 current selection; Ctrl+Shift-click widens by one level — a piece reaches its
 collection, a collection reaches its section, a section reaches the level.</p>
@@ -1049,7 +1182,7 @@ frees its lights along with its meshes (or deletes them, with the dialog's
 box ticked).</p>
 <p>The eye at the top right of the box un-hides everything in every section — the
 sections, their parts, Lights and Collision, and pieces hidden one by one or
-by Solo, whether by the eye, Exclude or the monitor. The Gap Check sphere and
+by Solo, whether by the eye, Exclude or the monitor. The Visual Gap Check sphere and
 anchors are left as they are. <strong>Collision</strong>, beside
 it, shows or hides the Collision collection in every section at once — it hides
 them all if any are showing, so a mixed level comes out consistent in one click.</p>
@@ -1060,10 +1193,15 @@ collection, and shows or hides the scale characters. It is the same switch as
 the eye in Tools, so the two always agree. Levels without one never see it.</p>
 <hr />
 <h2 id="export">Export<a class="headerlink" href="#export" title="Permanent link">&para;</a></h2>
-<p><img alt="Export" src="../screenshots/level-manager/02-show_export.png" /></p>
-<p>One Unity-ready FBX per section, written to the output folder. The button
-stays on the header when the box is shut, because the folder and the flags
-are set once per project and the button is the section.</p>
+<p>Open <strong>Sections</strong> and tick the sections you want to write. In this example
+only <strong>Airlock</strong> is ticked, so the button reads <strong>Export Ticked (1)</strong>.
+Run <strong>Check Ticked Before Export</strong> and set the output folder before exporting.</p>
+<details class="example">
+<summary>See the export selection for Airlock</summary>
+<p><img alt="Airlock ticked as the only section to export out of 17" src="../screenshots/level-manager/07-export-ticked.png" /></p>
+</details>
+<p><img alt="Godot Export Settings with Combine per Section and the Godot Plugin button" src="../screenshots/level-manager/02-show_export.png" /></p>
+<p>Choose <strong>Unity</strong> or <strong>Unreal</strong> for FBX, or <strong>Godot</strong> for GLB. Each section and each LOD group gets a file. Keep each section and its matching LOD files together. Godot imports collision suffixes as static bodies. Enable the supplied plugin for shadow roles and LOD visibility ranges.</p>
 <table>
 <thead>
 <tr>
@@ -1074,7 +1212,7 @@ are set once per project and the button is the section.</p>
 <tbody>
 <tr>
 <td><strong>Output Folder</strong></td>
-<td>Where the FBX files go. The field's own button browses for a folder</td>
+<td>Where the exported files go. The field's own button browses for a folder</td>
 </tr>
 <tr>
 <td><strong>Open Export Folder</strong></td>
@@ -1083,6 +1221,14 @@ are set once per project and the button is the section.</p>
 <tr>
 <td><strong>File Prefix</strong></td>
 <td>On the filenames, e.g. <code>SEC_ClockTower.fbx</code></td>
+</tr>
+<tr>
+<td><strong>Godot Plugin</strong></td>
+<td>Save to the project root, enable the plugin and reimport existing section and LOD GLBs</td>
+</tr>
+<tr>
+<td><strong>Export Shadow Casters</strong></td>
+<td>Choose per-section, separate or custom grouping for Unity and Godot</td>
 </tr>
 <tr>
 <td><strong>Apply Transform</strong></td>
@@ -1110,18 +1256,17 @@ are set once per project and the button is the section.</p>
 </tr>
 </tbody>
 </table>
-<p>Collision meshes ride inside their section's FBX. Reference objects never
-export.</p>
+<p>Collision meshes ride inside their section file. Level Manager excludes reference objects from regular section exports.</p>
 <hr />
 <h2 id="a-section-start-to-finish">A section, start to finish<a class="headerlink" href="#a-section-start-to-finish" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Type a name in <strong>Section</strong>.</li>
-<li>Select the meshes, press <strong>Assign</strong>.</li>
+<li>Select the meshes and press <strong>New Section</strong>.</li>
+<li>Name the section and optionally its first part.</li>
 <li>Select the collision shapes, press <strong>CM</strong> or <strong>CVM</strong>.</li>
 <li>Press <strong>Rebuild</strong> to sort and name everything.</li>
 <li>Set the output folder once, then <strong>Export All Sections</strong>.</li>
 </ol>
-<p>From there it is <strong>Assign</strong> and <strong>Rebuild</strong> as the level grows, with <strong>Check
+<p>From there it is <strong>Assign to Section</strong> and <strong>Rebuild</strong> as the level grows, with <strong>Check
 for Moved Objects</strong> before an export if pieces have been nudged around.</p>
 
 

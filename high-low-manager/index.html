@@ -525,6 +525,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#ruins-in-the-final-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ruins in the Final list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#send-to-asset-library" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -552,10 +563,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#shards-tab" class="md-nav__link">
+  <a href="#break-tab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Shards tab
+        Break tab
       
     </span>
   </a>
@@ -772,6 +783,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshop-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop 07
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -933,6 +971,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#ruins-in-the-final-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ruins in the Final list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#send-to-asset-library" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -960,10 +1009,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#shards-tab" class="md-nav__link">
+  <a href="#break-tab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Shards tab
+        Break tab
       
     </span>
   </a>
@@ -1047,7 +1096,8 @@
 ship separate from the meshes you bake, and exports both.</p>
 <p>It lives in the 3D viewport sidebar (<strong>N</strong>) under the <strong>R.O.B Tools</strong> tab.
 Pick <strong>HL</strong> in the suite switcher at the top.</p>
-<p><img alt="The panel with every section closed" src="../screenshots/high-low-manager/00-overview.png" /></p>
+<p><img alt="R.O.B’s low head assembly with its edges visible on the left and the detailed high assembly on the right" src="../screenshots/high-low-manager/rob-pair.webp" /></p>
+<p><em>The head, lens and LED display in <code>ROB.blend</code> each have an authored high and low. Compare the edge around the lens, then <a href="../baker/#maps">see the normal map on the game mesh</a>.</em></p>
 <hr />
 <h2 id="how-the-panel-is-laid-out">How the panel is laid out<a class="headerlink" href="#how-the-panel-is-laid-out" title="Permanent link">&para;</a></h2>
 <p>Four tabs, and one block pinned underneath them.</p>
@@ -1072,7 +1122,7 @@ Pick <strong>HL</strong> in the suite switcher at the top.</p>
 <td>Level-of-detail ladders built from the Final copies</td>
 </tr>
 <tr>
-<td><strong>Shards</strong></td>
+<td><strong>Break</strong></td>
 <td>Destructibles — the pieces a Final mesh breaks into</td>
 </tr>
 </tbody>
@@ -1082,7 +1132,7 @@ because every tab writes through them.</p>
 <p>The tab decides what the <em>panel</em> shows. The eye on a section header decides
 what the <em>viewport</em> shows.</p>
 <h3 id="where-did-my-mesh-go">Where did my mesh go?<a class="headerlink" href="#where-did-my-mesh-go" title="Permanent link">&para;</a></h3>
-<p>Opening <strong>Final</strong>, <strong>LOD</strong> or <strong>Shards</strong> hands the viewport to that panel: its
+<p>Opening <strong>Final</strong>, <strong>LOD</strong> or <strong>Break</strong> hands the viewport to that panel: its
 meshes go on screen and <strong>the high/low bake collections are hidden</strong>.</p>
 <p>That is deliberate. The Game copy, the LOD levels and the shards all sit in
 the same place in space as the bake meshes, so a mix of them on screen tells
@@ -1098,7 +1148,7 @@ High/Low section again also releases the viewport.</p>
 <p>The eye on any section header does this on demand — <em>Show Only This Panel's
 Meshes</em> — for when you want the LOD levels on screen while reading a different
 section.</p>
-<p>Two extras worth knowing: focusing Shards also switches every asset to
+<p>Two extras worth knowing: focusing <strong>Break</strong> also switches every asset to
 <strong>Broken</strong>, and focusing Final switches them to <strong>Whole</strong>, so you are not
 shown the state the panel is not about. The switch still works normally once
 you are in there.</p>
@@ -1147,7 +1197,10 @@ Folders</strong> and a path field. It is shown until the project has a root and 
 again — a project used to begin with every path blank and nothing saying so
 until the first export failed.</p>
 <h3 id="the-asset-list">The asset list<a class="headerlink" href="#the-asset-list" title="Permanent link">&para;</a></h3>
-<p><img alt="High / Low Manager section" src="../screenshots/high-low-manager/02-rob_hl_show_collections.png" /></p>
+<p>Open <strong>ROB</strong> and expand <strong>Groups</strong>. The 22 groups belong to the whole robot.
+Use <strong>High</strong> or <strong>Low</strong> on the asset to change all of them. Expand <strong>Head</strong>
+to inspect its parts separately.</p>
+<p><img alt="R.O.B asset with 22 groups, the Low meshes visible and the Body group expanded" src="../screenshots/high-low-manager/02-rob_hl_show_collections.png" /></p>
 <p>Above the list: <strong>Refresh Tri Counts</strong>, then hide-all and show-all.</p>
 <p><strong>Asset header row</strong> — expand arrow, eye, solo, the export checkbox, the
 collection colour, the name, the tri summary, and delete on the far right. The
@@ -1164,26 +1217,31 @@ can never read as a bake group.</p>
 <p><img alt="Not Baked open" src="../screenshots/high-low-manager/13-rob_hl_show_collections--robhl_no_bake_open.png" /></p>
 <p><strong>Gather Guides &amp; Lights</strong> sweeps the asset's lights and empties into
 containers. Each container row has an eye, select, move-selected and delete.</p>
-<p><strong>Explode</strong> — a toggle: blue while exploded, press again to put everything back. See Exploded View below.</p>
+<p><strong>Explode</strong> — a toggle: blue while exploded, press again to put everything back. Its settings fold open underneath it as <strong>Exploded View Settings</strong>; see Exploded View below.</p>
 <p><strong>Export row</strong> — <strong>High</strong>, <strong>Low</strong>, <strong>Painter</strong>, <strong>Marmoset</strong> for this asset
 alone. High exports without tangents, Low with them, Marmoset writes a
 per-group FBX set plus <code>&lt;asset&gt;_bake.json</code>.</p>
+<p>A Marmoset bake set carries Material ID Setter's <strong>Blend With Other Objects</strong> across too: an object marked <strong>Keep Separate</strong> is exported wearing <code>&lt;material&gt;__separate</code> copies of its blending materials, which R.O.B Marmoset Tools sets to Same Surface Only on, while the IDs that blend get it off - so Toolbag rounds the same contacts Blender does.</p>
 <p><strong>Stamp IDs on Selected</strong> appears when the Material ID Setter is installed. A
 Marmoset bake set carries its ID colours across in a <code>MatID</code> vertex-colour
 attribute, because that is what survives FBX; Toolbag then bakes a Vertex
 Color map and its Color Selection masks read it. Nothing selected means all.</p>
-<p><strong>Bake Materials row</strong> — the texture-set mode and <strong>Bake Materials</strong> for this
-asset, with an X to clear.</p>
+<p><strong>Bake Materials</strong> — the texture-set mode and <strong>Bake Materials</strong> for this
+asset, with an X to clear. Under it, <strong>Create for All Checked Assets</strong> and
+<strong>UDIM Sets</strong>; see Bake Materials below.</p>
 <h3 id="exploded-view">Exploded View<a class="headerlink" href="#exploded-view" title="Permanent link">&para;</a></h3>
-<p><img alt="Exploded View" src="../screenshots/high-low-manager/05-robhl_explode_open.png" /></p>
+<p><img alt="Exploded View Settings with robot groups spreading along Z and sub-parts stacking along X" src="../screenshots/high-low-manager/05-robhl_explode_open.png" /></p>
 <p>Moves groups apart along an axis so each can be seen and baked on its own. The
-meshes are not modified, and pressing <strong>Explode</strong> again puts them back.</p>
+meshes are not modified, and pressing <strong>Explode</strong> again puts them back. The
+settings are in the asset card, under <strong>Explode &amp; IDs</strong> → <strong>Exploded View
+Settings</strong>, and apply to every asset.</p>
 <p>Groups spread along one axis; sub-parts stack along another. A sub-part is
 the words after the first, so <code>Right Elbow</code> stacks under <code>Right</code>.</p>
-<p>This is not the Shards tab. Exploded view separates parts; Shards breaks a
-mesh into pieces.</p>
+<p>Exploded view moves existing parts apart. The <strong>Break</strong> tab cuts a mesh into pieces.</p>
 <h3 id="bake-materials">Bake Materials<a class="headerlink" href="#bake-materials" title="Permanent link">&para;</a></h3>
-<p><img alt="Bake Materials" src="../screenshots/high-low-manager/06-robhl_export_bake_open.png" /></p>
+<p><img alt="Bake Materials set to Per Part for R.O.B" src="../screenshots/high-low-manager/06-robhl_export_bake_open.png" /></p>
+<p>In the asset card's <strong>Bake Materials</strong> fold: the row at the top does this
+asset, <strong>Create for All Checked Assets</strong> below it does every ticked asset.</p>
 <p>Creates the texture-set materials on the lows. The material name <em>is</em> the
 texture set, cleaned of any <code>_low</code>, so it is also the Painter set name and the
 baked file name. With the Baker enabled it also switches the Baker to Detect
@@ -1223,21 +1281,43 @@ asset name to borrow, so it asks for one.</p>
 <p>Builds a preview material from baked maps. Pick a template, or <strong>Import</strong> to
 bring one in on a new project. Maps are matched by each Image node's picture
 or its label, and read from the texture folder in Project Folders.</p>
-<p>It goes on Game, LOD and shard meshes only — never on the bake meshes.</p>
+<p>It goes on Game, LOD and shard meshes only — never on the bake meshes —
+so it is on the <strong>Final</strong> tab, where those meshes are.</p>
 <hr />
 <h2 id="final-tab">Final tab<a class="headerlink" href="#final-tab" title="Permanent link">&para;</a></h2>
 <p><img alt="Final / Editable Lows" src="../screenshots/high-low-manager/03-rob_hl_show_game.png" /></p>
-<p>The editable copies that ship. <strong>Copy Lows to Game</strong> duplicates the asset's
-lows into a <code>&lt;asset&gt; Game</code> collection you can edit freely — rename, delete,
+<p>The editable copies that ship. <strong>Copy Lows to Final</strong> duplicates the asset's
+lows into its Final collection, which you can edit freely — rename, delete,
 make variants — without touching the bake setup. Copies keep their texture-set
 materials, and re-running adds only lows that have no copy yet.</p>
-<p>Each row carries eye, solo, an optional lock, the mesh count, an LOD marker
-when levels exist, and the actions menu.</p>
+<p>Like every tab, Final is a list on top and one card below. Click an asset in
+the list to work on it: it turns blue and the viewport shows it alone. Its
+card has the asset's name, <strong>Select / Solo / Lock</strong>, <strong>Add Selected</strong> and
+<strong>New Part</strong>, <strong>Ship</strong> (Export, Lightmap UVs, Library), its LODs and Shards
+lines, and its <strong>Ruin</strong> row. Parts are lines of their own under their asset,
+since each ships as its own file.</p>
 <p><img alt="Final Actions menu" src="../screenshots/popups/menu-ROBHL_MT_final_actions.png" /></p>
 <p><strong>Has LOD Levels</strong> filters the asset out of this tab once it is managed in LOD.</p>
-<p><strong>Apply Your Shader</strong> is here as well as on the High/Low tab, because what it
-writes to is the Final, LOD and shard meshes. Each asset's ▾ menu has <strong>Apply
-Shader + Textures</strong> for that asset alone.</p>
+<h3 id="ruins-in-the-final-list">Ruins in the Final list<a class="headerlink" href="#ruins-in-the-final-list" title="Permanent link">&para;</a></h3>
+<p><img alt="A part's ruin picked in the Final list: it stands in the part's place, and its card shows the Ruin row" src="../screenshots/high-low-manager/17-final_part_ruin.png" /></p>
+<p>A ruin is a normal Final asset: the statue (or part) already broken, its base
+standing and the rest lying round it, shipped as a static prop. It is laid
+out from the Break tab's shards, and its settings live there, in the
+<strong>Ruined Version</strong> box of the Break card. Each ruin is listed straight under
+what it was made from as <strong>Ruined</strong> (then <strong>Ruined 02</strong> and so on for
+variations), in orange.</p>
+<p>A part's ruin stands in for its part. Above, <strong>SM_ROB_Body OvenGlass</strong>'s ruin
+is picked: the cracked glass sits in the oven door where the part was, and
+the fallen pieces lie on the ground below - the part steps aside while its
+ruin is on screen and comes back when it leaves.</p>
+<p>The ruin's card has the same rows as any Final asset plus <strong>Ruin</strong>:
+<strong>Rebuild</strong> lays it out again with the current settings, <strong>Clean Joins</strong>
+welds the pieces still sitting where they broke into one clean mesh, and
+<strong>Settings</strong> jumps to its box on the Break tab. It exports, takes LOD levels
+and goes to the Asset Library like any other Final asset.</p>
+<p><strong>Apply Your Shader</strong> is on this tab only, because what it writes to is the
+Final, LOD and shard meshes. Each asset's ▾ menu has <strong>Apply Shader +
+Textures</strong> for that asset alone.</p>
 <h3 id="send-to-asset-library">Send to Asset Library<a class="headerlink" href="#send-to-asset-library" title="Permanent link">&para;</a></h3>
 <p>Writes a finished asset to its own <code>.blend</code> in one of your asset libraries
 (Preferences &gt; File Paths), ready to drag into a level. The thumbnail is
@@ -1304,7 +1384,8 @@ created for your packer, never unwrapped or packed. Lightmap UVs also makes
 UV1 the selected channel, so the UV editor opens on the lightmap. The render
 channel stays on UV0.</p>
 <hr />
-<h2 id="shards-tab">Shards tab<a class="headerlink" href="#shards-tab" title="Permanent link">&para;</a></h2>
+<p><span id="shards-tab"></span></p>
+<h2 id="break-tab">Break tab<a class="headerlink" href="#break-tab" title="Permanent link">&para;</a></h2>
 <p><img alt="Destructibles" src="../screenshots/high-low-manager/01-rob_hl_show_broken.png" /></p>
 <p>One asset, two states: the whole object and the pieces it breaks into. The
 pieces reuse the whole object's texture set, so there is no second bake and no
